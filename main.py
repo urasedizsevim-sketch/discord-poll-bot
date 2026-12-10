@@ -294,10 +294,15 @@ async def poll_create(
 
 
 def main():
-    if DISCORD_TOKEN == "PASTE_YOUR_BOT_TOKEN_HERE" or not DISCORD_TOKEN:
-        raise SystemExit("Open bot.py and paste your bot token into DISCORD_TOKEN at the top.")
+    token = DISCORD_TOKEN.strip()
+    if not token or token.count(".") != 2 or len(token) < 50:
+        raise SystemExit(
+            "No valid bot token is set in this file:\n"
+            f"  {Path(__file__).resolve()}\n"
+            "Open that exact file and put your bot token in DISCORD_TOKEN at the top."
+        )
 
-    bot.run(DISCORD_TOKEN, log_handler=None)
+    bot.run(token, log_handler=None)
 
 
 if __name__ == "__main__":
